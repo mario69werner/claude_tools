@@ -1,0 +1,3 @@
+Der Rechner berechnet das Trinkgeld auf den Betrag, den du eingibst, und fragt nicht nach Steuern oder Einzelposten. Wenn du also den Endbetrag mit Steuern eingibst, ist das Trinkgeld auf den Gesamtbetrag berechnet, und wenn du nur den Nettobetrag eingibst, wird es entsprechend niedriger. Außerdem wird die Summe auf einen Betrag aufgerundet, bei dem jede Person einen glatten Dollarbetrag zahlt, sodass die Gesamtsumme und das Trinkgeld um ein paar Dollar höher liegen können als exakt berechnet.
+
+Wenn jemand die Aufteilung in Frage stellt, kannst du sagen: „Wir teilen alles gleichmäßig, und ich habe die Summe nur aufgerundet, damit jeder einen glatten Betrag zahlt. Wer deutlich mehr oder weniger bestellt hat, rechnen wir separat ab.“
