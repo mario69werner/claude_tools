@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trinkgeld- und Rechnungsrechner</title>
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --card: #ffffff;
+    --text: #1d1d1b;
+    --muted: #6b6a65;
+    --line: #e4e2dc;
+    --accent: #0f766e;
+    --accent-soft: #e6f2f1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614;
+      --card: #1f1f1c;
+      --text: #f2f1ec;
+      --muted: #9d9c95;
+      --line: #33332f;
+      --accent: #3fb8ad;
+      --accent-soft: #1d2f2e;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 440px;
+    padding: 28px 24px;
+  }
+  h1 { font-size: 1.15rem; margin: 0 0 22px; font-weight: 600; }
+  .field { margin-bottom: 20px; }
+  label, .label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .input-wrap {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .input-wrap:focus-within { border-color: var(--accent); }
+  input[type="number"] {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 1.05rem;
+    padding: 12px 14px;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .suffix {
+    padding-right: 14px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .pills { display: flex; gap: 8px; margin-bottom: 10px; }
+  .pill {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 9px 0;
+    font: inherit;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  .pill[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .pill small { display: block; font-size: 0.7rem; opacity: 0.85; margin-top: 2px; }
+  .stepper { display: flex; align-items: center; gap: 10px; }
+  .step-btn {
+    width: 44px; height: 44px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 1.3rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .stepper .input-wrap { flex: 1; }
+  .summary {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .row strong { color: var(--text); font-weight: 500; }
+  .hero {
+    margin-top: 20px;
+    background: var(--accent-soft);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+  .hero .label { margin-bottom: 4px; color: var(--accent); }
+  .per-person {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .per-person-sub { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+  .note { font-size: 0.78rem; color: var(--muted); margin-top: 16px; text-align: center; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Trinkgeld &amp; Rechnung teilen</h1>
+
+    <div class="field">
+      <label for="bill">Rechnungsbetrag</label>
+      <div class="input-wrap">
+        <input id="bill" type="number" min="0" step="0.01" inputmode="decimal" value="120">
+        <span class="suffix">$</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label" id="tip-label">Trinkgeld</span>
+      <div class="pills" role="group" aria-labelledby="tip-label">
+        <button type="button" class="pill" data-pct="0" aria-pressed="false">0 %<small>nicht zufrieden</small></button>
+        <button type="button" class="pill" data-pct="5" aria-pressed="false">5 %</button>
+        <button type="button" class="pill" data-pct="10" aria-pressed="false">10 %</button>
+        <button type="button" class="pill" data-pct="15" aria-pressed="false">15 %</button>
+      </div>
+      <div class="input-wrap">
+        <input id="pct" type="number" min="0" step="0.5" inputmode="decimal" value="18" aria-label="Trinkgeld in Prozent">
+        <span class="suffix">%</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label" id="persons-label">Anzahl Personen</span>
+      <div class="stepper">
+        <button type="button" class="step-btn" id="minus" aria-label="Eine Person weniger">−</button>
+        <div class="input-wrap">
+          <input id="persons" type="number" min="1" step="1" inputmode="numeric" value="4" aria-labelledby="persons-label">
+        </div>
+        <button type="button" class="step-btn" id="plus" aria-label="Eine Person mehr">+</button>
+      </div>
+    </div>
+
+    <section class="summary" aria-live="polite">
+      <div class="row"><span>Trinkgeld</span><strong id="tip-amount">–</strong></div>
+      <div class="row"><span>Gesamtsumme inkl. Trinkgeld</span><strong id="total">–</strong></div>
+
+      <div class="hero">
+        <div class="label">Pro Person</div>
+        <div class="per-person" id="per-person">–</div>
+        <div class="per-person-sub" id="per-person-sub"></div>
+      </div>
+    </section>
+
+    <p class="note">Alles wird sofort berechnet. Nichts wird gespeichert.</p>
+  </main>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' $';
+  const fmt0 = n => n.toLocaleString('de-DE', { maximumFractionDigits: 0 }) + ' $';
+
+  function readNumber(el, fallback) {
+    const v = parseFloat(String(el.value).replace(',', '.'));
+    return Number.isFinite(v) ? v : fallback;
+  }
+
+  function update() {
+    const bill = Math.max(0, readNumber($('bill'), 0));
+    const pct = Math.max(0, readNumber($('pct'), 0));
+    let persons = Math.floor(readNumber($('persons'), 1));
+    if (persons < 1) persons = 1;
+
+    // Gesamtsumme so aufrunden, dass jede Person einen ganzen Betrag zahlt
+    const rawTotal = bill * (1 + pct / 100);
+    const perPerson = Math.ceil(rawTotal / persons - 1e-9);
+    const total = perPerson * persons;
+    const tip = total - bill;
+
+    $('tip-amount').textContent = fmt(tip);
+    $('total').textContent = fmt(total);
+    $('per-person').textContent = fmt0(perPerson);
+    $('per-person-sub').textContent =
+      persons === 1 ? 'Eine Person zahlt alles' : `${persons} Personen teilen sich ${fmt(total)}`;
+
+    document.querySelectorAll('.pill').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(Number(btn.dataset.pct) === pct));
+    });
+  }
+
+  document.querySelectorAll('.pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('pct').value = btn.dataset.pct;
+      update();
+    });
+  });
+
+  $('minus').addEventListener('click', () => {
+    const p = Math.max(1, Math.floor(readNumber($('persons'), 1)) - 1);
+    $('persons').value = p;
+    update();
+  });
+
+  $('plus').addEventListener('click', () => {
+    $('persons').value = Math.floor(readNumber($('persons'), 1)) + 1;
+    update();
+  });
+
+  ['bill', 'pct', 'persons'].forEach(id => $(id).addEventListener('input', update));
+
+  update();
+</script>
+</body>
+</html>
