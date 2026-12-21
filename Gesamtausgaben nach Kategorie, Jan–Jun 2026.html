@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gesamtausgaben nach Kategorie, Jan–Jun 2026</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:24px;background:#fff;color:#1f2937;max-width:760px}
+  h1{font-size:20px;margin:0 0 4px}
+  h2{font-size:16px;margin:32px 0 4px}
+  .sub{color:#6b7280;font-size:13px;margin-bottom:22px}
+  .row{display:grid;grid-template-columns:170px 1fr 150px;align-items:center;gap:12px;margin:12px 0}
+  .name{font-size:14px;text-align:right}
+  .track{background:#f1f5f9;border-radius:4px;height:28px;overflow:hidden}
+  .bar{height:100%;background:#1d4ed8;border-radius:4px}
+  .val{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .val small{color:#6b7280;margin-left:6px}
+  .legend{font-size:13px;margin-top:8px}
+  .legend span{display:inline-block;margin-right:18px}
+  .swatch{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+  .foot{color:#6b7280;font-size:12px;margin-top:22px;line-height:1.5}
+  svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#6b7280;font-size:12px}
+  @media (max-width:560px){.row{grid-template-columns:110px 1fr 110px}}
+</style>
+</head>
+<body>
+  <h1>Gesamtausgaben nach Kategorie</h1>
+  <div class="sub">Summe Januar bis Juni 2026, sortiert nach Höhe</div>
+
+  <div class="row"><div class="name">Office Rent</div><div class="track"><div class="bar" style="width:100%"></div></div><div class="val">14.400,00 <small>51,3 %</small></div></div>
+  <div class="row"><div class="name">Travel</div><div class="track"><div class="bar" style="width:55.8%"></div></div><div class="val">8.029,03 <small>28,6 %</small></div></div>
+  <div class="row"><div class="name">Marketing</div><div class="track"><div class="bar" style="width:18.3%"></div></div><div class="val">2.636,60 <small>9,4 %</small></div></div>
+  <div class="row"><div class="name">Software</div><div class="track"><div class="bar" style="width:15.8%"></div></div><div class="val">2.272,43 <small>8,1 %</small></div></div>
+  <div class="row"><div class="name">Office Supplies</div><div class="track"><div class="bar" style="width:3.5%"></div></div><div class="val">509,45 <small>1,8 %</small></div></div>
+  <div class="row"><div class="name">Meals &amp; Entertainment</div><div class="track"><div class="bar" style="width:1.5%"></div></div><div class="val">211,79 <small>0,8 %</small></div></div>
+
+  <h2>Monatsverlauf: Gesamt gegen Reisekosten</h2>
+  <div class="sub">Monatliche Summen in EUR; Reisekosten sind die am schnellsten wachsende große Kategorie (Q1→Q2 +56 %)</div>
+  <svg viewBox="0 0 700 330" width="100%" role="img" aria-label="Liniendiagramm: monatliche Gesamtausgaben, Reisekosten und übrige Ausgaben, Januar bis Juni 2026">
+    <line x1="60" y1="20" x2="640" y2="20" stroke="#e5e7eb"/>
+    <line x1="60" y1="113.3" x2="640" y2="113.3" stroke="#e5e7eb"/>
+    <line x1="60" y1="206.7" x2="640" y2="206.7" stroke="#e5e7eb"/>
+    <line x1="60" y1="300" x2="640" y2="300" stroke="#9ca3af"/>
+    <text x="52" y="24" text-anchor="end">6.000</text>
+    <text x="52" y="117" text-anchor="end">4.000</text>
+    <text x="52" y="210" text-anchor="end">2.000</text>
+    <text x="52" y="304" text-anchor="end">0</text>
+    <text x="60" y="322" text-anchor="middle">Jan</text>
+    <text x="176" y="322" text-anchor="middle">Feb</text>
+    <text x="292" y="322" text-anchor="middle">Mär</text>
+    <text x="408" y="322" text-anchor="middle">Apr</text>
+    <text x="524" y="322" text-anchor="middle">Mai</text>
+    <text x="640" y="322" text-anchor="middle">Jun</text>
+    <!-- Gesamt -->
+    <polyline fill="none" stroke="#1d4ed8" stroke-width="3" points="60,111.4 176,98.4 292,26.5 408,97.5 524,115.9 640,40.9"/>
+    <g fill="#1d4ed8"><circle cx="60" cy="111.4" r="4"/><circle cx="176" cy="98.4" r="4"/><circle cx="292" cy="26.5" r="4"/><circle cx="408" cy="97.5" r="4"/><circle cx="524" cy="115.9" r="4"/><circle cx="640" cy="40.9" r="4"/></g>
+    <!-- Reisekosten -->
+    <polyline fill="none" stroke="#dc2626" stroke-width="3" points="60,252.0 176,281.1 292,220.8 408,229.9 524,271.9 640,169.7"/>
+    <g fill="#dc2626"><circle cx="60" cy="252.0" r="4"/><circle cx="176" cy="281.1" r="4"/><circle cx="292" cy="220.8" r="4"/><circle cx="408" cy="229.9" r="4"/><circle cx="524" cy="271.9" r="4"/><circle cx="640" cy="169.7" r="4"/></g>
+    <!-- übrige Ausgaben -->
+    <polyline fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" points="60,159.4 176,117.3 292,105.7 408,167.6 524,144.0 640,171.2"/>
+    <text x="640" y="34" text-anchor="end" style="fill:#1d4ed8">Gesamt 5.552 EUR (Jun)</text>
+    <text x="640" y="156" text-anchor="end" style="fill:#dc2626">Reisekosten 2.793 EUR (Jun)</text>
+  </svg>
+  <div class="legend">
+    <span><span class="swatch" style="background:#1d4ed8"></span>Gesamt</span>
+    <span><span class="swatch" style="background:#dc2626"></span>Reisekosten</span>
+    <span><span class="swatch" style="background:#94a3b8"></span>übrige Kategorien (gestrichelt)</span>
+  </div>
+
+  <div class="foot">
+    Gesamt: 28.059,30. Basis: 70 Buchungen aus der bereinigten Datei. Eine Buchung (Uber, 03.02.2026) hat keinen Betrag und ist mit 0 gerechnet. Die Datei nennt keine Währung.
+  </div>
+</body>
+</html>
